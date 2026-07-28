@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta name="theme-color" content="#16324f">
+
+  <title>Time Lord Trivia</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+
+  <link
+    rel="apple-touch-icon"
+    href="icons/icon-192.png"
+  >
+</head>
+
+<body>
+  <main class="app-container">
+    <header>
+      <p class="eyebrow">Time Lord Academy</p>
+      <h1>Doctor Who Trivia</h1>
+      <p id="progress-text">Question 1 of 10</p>
+    </header>
+
+    <section id="quiz-screen" class="quiz-card">
+      <h2 id="question-text">Loading question…</h2>
+
+      <div
+        id="answer-buttons"
+        class="answer-grid"
+      ></div>
+
+      <p
+        id="feedback"
+        class="feedback"
+        aria-live="polite"
+      ></p>
+
+      <button
+        id="next-button"
+        class="primary-button"
+        type="button"
+        hidden
+      >
+        Next question
+      </button>
+    </section>
+
+    <section
+      id="results-screen"
+      class="quiz-card"
+      hidden
+    >
+      <p class="eyebrow">Training complete</p>
+      <h2 id="final-rank">Companion</h2>
+      <p id="final-score"></p>
+
+      <button
+        id="restart-button"
+        class="primary-button"
+        type="button"
+      >
+        Play again
+      </button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .catch((error) => {
+            console.error(
+              "Service worker registration failed:",
+              error
+            );
+          });
+      });
+    }
+  </script>
+</body>
+</html>
